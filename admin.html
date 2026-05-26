@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pimm Admin</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <main class="admin-shell">
+    <section id="login-view" class="login-view">
+      <div class="login-card">
+        <p class="eyebrow">Pimm Admin</p>
+        <h1>Sign in</h1>
+        <form id="login-form" class="admin-form">
+          <label>
+            <span>Email</span>
+            <input id="login-email" type="email" autocomplete="email" required />
+          </label>
+          <label>
+            <span>Password</span>
+            <input id="login-password" type="password" autocomplete="current-password" required />
+          </label>
+          <button id="login-button" type="submit">Log in</button>
+          <p id="login-message" class="form-message" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="dashboard-view" class="dashboard-view is-hidden">
+      <header class="admin-header">
+        <div>
+          <p class="eyebrow">Pimm Admin</p>
+          <h1>Reservations</h1>
+        </div>
+        <button id="logout-button" class="ghost-button" type="button">Log out</button>
+      </header>
+
+      <section class="summary-grid" aria-label="Reservation summary">
+        <article>
+          <span>Total today</span>
+          <strong id="total-today">0</strong>
+        </article>
+        <article>
+          <span>Selected date</span>
+          <strong id="selected-date-label">Today</strong>
+        </article>
+        <article>
+          <span>Available tables</span>
+          <strong id="available-tables">10</strong>
+        </article>
+      </section>
+
+      <section class="admin-grid">
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Add reservation</h2>
+              <p>Add a booking by phone or in person.</p>
+            </div>
+          </div>
+
+          <form id="reservation-admin-form" class="admin-form">
+            <label>
+              <span>Date</span>
+              <input id="admin-date" type="date" required />
+            </label>
+            <label>
+              <span>Time</span>
+              <select id="admin-time" required>
+                <option value="">Select a time</option>
+                <option>19:00</option>
+                <option>19:30</option>
+                <option>20:00</option>
+                <option>20:30</option>
+                <option>21:00</option>
+              </select>
+            </label>
+            <label>
+              <span>Table</span>
+              <select id="admin-table" required></select>
+            </label>
+            <label>
+              <span>Name</span>
+              <input id="admin-name" type="text" placeholder="Customer name" required />
+            </label>
+            <label>
+              <span>Phone</span>
+              <input id="admin-phone" type="tel" placeholder="+383..." required />
+            </label>
+            <button id="add-button" type="submit">Add reservation</button>
+            <p id="admin-message" class="form-message" role="status"></p>
+          </form>
+        </div>
+
+        <div class="panel reservations-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Manage reservations</h2>
+              <p>Delete a reservation when a table is cancelled.</p>
+            </div>
+            <div class="toolbar">
+              <input id="filter-date" type="date" aria-label="Filter by date" />
+              <button id="refresh-button" class="ghost-button" type="button">Refresh</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Table</th>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="reservations-body"></tbody>
+            </table>
+          </div>
+          <p id="empty-state" class="empty-state is-hidden">No reservations for this date.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
